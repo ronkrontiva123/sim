@@ -10,6 +10,7 @@ export const useProvidersStore = create<ProvidersStore>((set, get) => ({
     ollama: { models: [], isLoading: false },
     vllm: { models: [], isLoading: false },
     openrouter: { models: [], isLoading: false },
+    tensorzero: { models: [], isLoading: false },
   },
   openRouterModelInfo: {},
 

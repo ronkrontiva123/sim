@@ -1804,6 +1804,14 @@ import {
   wordpressUploadMediaTool,
 } from '@/tools/wordpress'
 import { workflowExecutorTool } from '@/tools/workflow'
+import {
+  xanoCallFunctionTool,
+  xanoDeleteTool,
+  xanoGetRecordTool,
+  xanoInsertTool,
+  xanoQueryTool,
+  xanoUpdateTool,
+} from '@/tools/xano'
 import { xReadTool, xSearchTool, xUserTool, xWriteTool } from '@/tools/x'
 import {
   youtubeChannelInfoTool,
@@ -3204,6 +3212,12 @@ export const tools: Record<string, ToolConfig> = {
   wordpress_list_users: wordpressListUsersTool,
   wordpress_get_user: wordpressGetUserTool,
   wordpress_search_content: wordpressSearchContentTool,
+  xano_query: xanoQueryTool,
+  xano_get_record: xanoGetRecordTool,
+  xano_insert: xanoInsertTool,
+  xano_update: xanoUpdateTool,
+  xano_delete: xanoDeleteTool,
+  xano_call_function: xanoCallFunctionTool,
   google_vault_create_matters_export: createMattersExportTool,
   google_vault_list_matters_export: listMattersExportTool,
   google_vault_create_matters_holds: createMattersHoldsTool,

@@ -2,6 +2,7 @@ import { createLogger } from '@sim/logger'
 import type { NextRequest } from 'next/server'
 import { authenticateApiKeyFromHeader, updateApiKeyLastUsed } from '@/lib/api-key/service'
 import { ANONYMOUS_USER_ID } from '@/lib/auth/constants'
+import { getProxyAuthContext } from '@/lib/auth/proxy-headers'
 import { isAuthDisabled } from '@/lib/core/config/feature-flags'
 
 const logger = createLogger('V1Auth')
@@ -19,6 +20,17 @@ export async function authenticateV1Request(request: NextRequest): Promise<AuthR
     return {
       authenticated: true,
       userId: ANONYMOUS_USER_ID,
+      keyType: 'personal',
+    }
+  }
+
+  // Check for proxy auth headers (from OAuth2-proxy / Keycloak SSO)
+  const proxyContext = getProxyAuthContext(request)
+  if (proxyContext) {
+    return {
+      authenticated: true,
+      userId: proxyContext.userId,
+      workspaceId: proxyContext.workspaceId,
       keyType: 'personal',
     }
   }

@@ -2,7 +2,7 @@
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createLogger } from '@sim/logger'
-import { Database, HelpCircle, Layout, Plus, Search, Settings } from 'lucide-react'
+import { Database, DollarSign, HelpCircle, Layout, Plus, Search, Settings } from 'lucide-react'
 import Link from 'next/link'
 import { useParams, usePathname, useRouter } from 'next/navigation'
 import { Button, Download, FolderPlus, Library, Loader, Tooltip } from '@/components/emcn'
@@ -260,6 +260,12 @@ export const Sidebar = memo(function Sidebar() {
           icon: Layout,
           href: `/workspace/${workspaceId}/templates`,
           hidden: permissionConfig.hideTemplates,
+        },
+        {
+          id: 'costs',
+          label: 'Costs',
+          icon: DollarSign,
+          href: `/workspace/${workspaceId}/costs`,
         },
         {
           id: 'knowledge-base',

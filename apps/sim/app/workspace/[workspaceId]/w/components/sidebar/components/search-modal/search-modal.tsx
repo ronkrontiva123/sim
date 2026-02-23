@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Command } from 'cmdk'
-import { Database, HelpCircle, Layout, Settings } from 'lucide-react'
+import { Database, DollarSign, HelpCircle, Layout, Settings } from 'lucide-react'
 import { useParams, useRouter } from 'next/navigation'
 import { createPortal } from 'react-dom'
 import { Library } from '@/components/emcn'
@@ -111,6 +111,12 @@ export function SearchModal({
           icon: Layout,
           href: `/workspace/${workspaceId}/templates`,
           hidden: permissionConfig.hideTemplates,
+        },
+        {
+          id: 'costs',
+          name: 'Costs',
+          icon: DollarSign,
+          href: `/workspace/${workspaceId}/costs`,
         },
         {
           id: 'knowledge-base',

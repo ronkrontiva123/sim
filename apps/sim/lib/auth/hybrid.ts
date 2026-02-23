@@ -3,6 +3,7 @@ import type { NextRequest } from 'next/server'
 import { authenticateApiKeyFromHeader, updateApiKeyLastUsed } from '@/lib/api-key/service'
 import { getSession } from '@/lib/auth'
 import { verifyInternalToken } from '@/lib/auth/internal'
+import { getProxyAuthContext } from '@/lib/auth/proxy-headers'
 
 const logger = createLogger('HybridAuth')
 
@@ -118,6 +119,18 @@ export async function checkSessionOrInternalAuth(
   options: { requireWorkflowId?: boolean } = {}
 ): Promise<AuthResult> {
   try {
+    // 0. Check for proxy auth headers (from OAuth2-proxy / Keycloak SSO)
+    const proxyContext = getProxyAuthContext(request)
+    if (proxyContext) {
+      return {
+        success: true,
+        userId: proxyContext.userId,
+        userName: proxyContext.userName ?? null,
+        userEmail: proxyContext.userEmail ?? null,
+        authType: 'session',
+      }
+    }
+
     // 1. Reject API keys first
     const apiKeyHeader = request.headers.get('x-api-key')
     if (apiKeyHeader) {
@@ -176,6 +189,18 @@ export async function checkHybridAuth(
   options: { requireWorkflowId?: boolean } = {}
 ): Promise<AuthResult> {
   try {
+    // 0. Check for proxy auth headers (from OAuth2-proxy / Keycloak SSO)
+    const proxyContext = getProxyAuthContext(request)
+    if (proxyContext) {
+      return {
+        success: true,
+        userId: proxyContext.userId,
+        userName: proxyContext.userName ?? null,
+        userEmail: proxyContext.userEmail ?? null,
+        authType: 'session',
+      }
+    }
+
     // 1. Check for internal JWT token first
     const authHeader = request.headers.get('authorization')
     if (authHeader?.startsWith('Bearer ')) {

@@ -2,6 +2,7 @@ import { createLogger } from '@sim/logger'
 import type { Socket } from 'socket.io'
 import { auth } from '@/lib/auth'
 import { ANONYMOUS_USER, ANONYMOUS_USER_ID } from '@/lib/auth/constants'
+import { getProxyAuthContextFromSocket } from '@/lib/auth/proxy-headers'
 import { isAuthDisabled } from '@/lib/core/config/feature-flags'
 
 const logger = createLogger('SocketAuth')
@@ -29,6 +30,20 @@ export async function authenticateSocket(socket: AuthenticatedSocket, next: (err
       socket.userEmail = ANONYMOUS_USER.email
       socket.userImage = ANONYMOUS_USER.image
       logger.debug(`Socket ${socket.id} authenticated as anonymous`)
+      return next()
+    }
+
+    // Check for proxy auth headers (from OAuth2-proxy / Keycloak SSO)
+    const proxyContext = getProxyAuthContextFromSocket(socket)
+    if (proxyContext) {
+      socket.userId = proxyContext.userId
+      socket.userName = proxyContext.userName ?? proxyContext.userEmail ?? 'Proxy User'
+      socket.userEmail = proxyContext.userEmail ?? `${proxyContext.userId}@proxy.local`
+      socket.userImage = null
+      socket.activeOrganizationId = proxyContext.workspaceId
+      logger.debug(`Socket ${socket.id} authenticated via proxy headers`, {
+        userId: proxyContext.userId,
+      })
       return next()
     }
 

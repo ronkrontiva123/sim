@@ -41,6 +41,13 @@ export const isEmailVerificationEnabled = isTruthy(env.EMAIL_VERIFICATION_ENABLE
  */
 export const isAuthDisabled = isTruthy(env.DISABLE_AUTH) && !isHosted
 
+/**
+ * Is proxy header authentication enabled (for deployments behind OAuth2-proxy)
+ * When true, trusts X-User-Id, X-Workspace-Id, X-Tenant-Id headers from the reverse proxy.
+ * This flag is blocked when isHosted is true.
+ */
+export const isProxyAuthEnabled = isTruthy(env.PROXY_AUTH_ENABLED) && !isHosted
+
 if (isTruthy(env.DISABLE_AUTH)) {
   import('@sim/logger')
     .then(({ createLogger }) => {

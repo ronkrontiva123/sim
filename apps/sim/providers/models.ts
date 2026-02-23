@@ -20,6 +20,7 @@ import {
   OllamaIcon,
   OpenAIIcon,
   OpenRouterIcon,
+  TensorZeroIcon,
   VertexIcon,
   VllmIcon,
   xAIIcon,
@@ -95,6 +96,18 @@ export const PROVIDER_DEFINITIONS: Record<string, ProviderDefinition> = {
     capabilities: {
       temperature: { min: 0, max: 2 },
       toolUsageControl: true,
+    },
+    models: [],
+  },
+  tensorzero: {
+    id: 'tensorzero',
+    name: 'TensorZero',
+    icon: TensorZeroIcon,
+    description: 'TensorZero LLM gateway with unified inference routing and observability',
+    defaultModel: 'tensorzero/generate_social_post',
+    modelPatterns: [/^tensorzero\//],
+    capabilities: {
+      temperature: { min: 0, max: 2 },
     },
     models: [],
   },
@@ -2358,6 +2371,18 @@ export function updateVLLMModels(models: string[]): void {
 
 export function updateOpenRouterModels(models: string[]): void {
   PROVIDER_DEFINITIONS.openrouter.models = models.map((modelId) => ({
+    id: modelId,
+    pricing: {
+      input: 0,
+      output: 0,
+      updatedAt: new Date().toISOString().split('T')[0],
+    },
+    capabilities: {},
+  }))
+}
+
+export function updateTensorZeroModels(models: string[]): void {
+  PROVIDER_DEFINITIONS.tensorzero.models = models.map((modelId) => ({
     id: modelId,
     pricing: {
       input: 0,

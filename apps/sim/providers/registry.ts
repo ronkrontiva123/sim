@@ -11,6 +11,7 @@ import { mistralProvider } from '@/providers/mistral'
 import { ollamaProvider } from '@/providers/ollama'
 import { openaiProvider } from '@/providers/openai'
 import { openRouterProvider } from '@/providers/openrouter'
+import { tensorzeroProvider } from '@/providers/tensorzero'
 import type { ProviderConfig, ProviderId } from '@/providers/types'
 import { vertexProvider } from '@/providers/vertex'
 import { vllmProvider } from '@/providers/vllm'
@@ -34,6 +35,7 @@ const providerRegistry: Record<ProviderId, ProviderConfig> = {
   openrouter: openRouterProvider,
   ollama: ollamaProvider,
   bedrock: bedrockProvider,
+  tensorzero: tensorzeroProvider,
 }
 
 export async function getProviderExecutor(

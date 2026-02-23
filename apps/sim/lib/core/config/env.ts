@@ -22,6 +22,8 @@ export const env = createEnv({
     DISABLE_REGISTRATION:                  z.boolean().optional(),                 // Flag to disable new user registration
     EMAIL_PASSWORD_SIGNUP_ENABLED:         z.boolean().optional().default(true),   // Enable email/password authentication (server-side enforcement)
     DISABLE_AUTH:                          z.boolean().optional(),                 // Bypass authentication entirely (self-hosted only, creates anonymous session)
+    PROXY_AUTH_ENABLED:                    z.boolean().optional(),                 // Enable proxy header authentication (trusts X-User-Id, X-Workspace-Id, X-Tenant-Id from OAuth2-proxy)
+    PROXY_AUTH_SECRET:                     z.string().optional(),                  // Optional shared secret between OAuth2-proxy and Sim for header validation (X-Proxy-Auth-Secret)
     ALLOWED_LOGIN_EMAILS:                  z.string().optional(),                  // Comma-separated list of allowed email addresses for login
     ALLOWED_LOGIN_DOMAINS:                 z.string().optional(),                  // Comma-separated list of allowed email domains for login
     ENCRYPTION_KEY:                        z.string().min(32),                     // Key for encrypting sensitive data
@@ -88,6 +90,10 @@ export const env = createEnv({
     OLLAMA_URL:                            z.string().url().optional(),            // Ollama local LLM server URL
     VLLM_BASE_URL:                         z.string().url().optional(),            // vLLM self-hosted base URL (OpenAI-compatible)
     VLLM_API_KEY:                          z.string().optional(),                  // Optional bearer token for vLLM
+    TENSORZERO_BASE_URL:                   z.string().url().optional(),            // TensorZero LLM gateway base URL (default: http://tensorzero:3030)
+    TENSORZERO_API_KEY:                    z.string().optional(),                  // Optional bearer token for TensorZero
+    TENSORZERO_CLICKHOUSE_URL:             z.string().url().optional(),            // TensorZero ClickHouse HTTP URL for cost analytics (e.g., http://clickhouse:8123)
+    XANO_BASE_URL:                         z.string().url().optional(),            // Xano workspace API base URL (e.g., https://x123-abcd-1234.us-east-1.xano.io)
     ELEVENLABS_API_KEY:                    z.string().min(1).optional(),           // ElevenLabs API key for text-to-speech in deployed chat
     SERPER_API_KEY:                        z.string().min(1).optional(),           // Serper API key for online search
     EXA_API_KEY:                           z.string().min(1).optional(),           // Exa AI API key for enhanced online search

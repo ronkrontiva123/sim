@@ -2,6 +2,7 @@ import { createLogger } from '@sim/logger'
 import { getSessionCookie } from 'better-auth/cookies'
 import { type NextRequest, NextResponse } from 'next/server'
 import { isAuthDisabled, isHosted } from './lib/core/config/feature-flags'
+import { isProxyAuthRequest } from './lib/auth/proxy-headers'
 import { generateRuntimeCSP } from './lib/core/security/csp'
 
 const logger = createLogger('Proxy')
@@ -171,7 +172,7 @@ export async function proxy(request: NextRequest) {
   const url = request.nextUrl
 
   const sessionCookie = getSessionCookie(request)
-  const hasActiveSession = isAuthDisabled || !!sessionCookie
+  const hasActiveSession = isAuthDisabled || isProxyAuthRequest(request) || !!sessionCookie
 
   const redirect = handleRootPathRedirects(request, hasActiveSession)
   if (redirect) return redirect

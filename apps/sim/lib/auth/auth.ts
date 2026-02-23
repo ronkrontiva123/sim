@@ -61,6 +61,7 @@ import { quickValidateEmail } from '@/lib/messaging/email/validation'
 import { syncAllWebhooksForCredentialSet } from '@/lib/webhooks/utils.server'
 import { SSO_TRUSTED_PROVIDERS } from '@/ee/sso/constants'
 import { createAnonymousSession, ensureAnonymousUserExists } from './anonymous'
+import { createProxySession } from './proxy-headers'
 
 const logger = createLogger('Auth')
 
@@ -2903,6 +2904,11 @@ export async function getSession() {
   }
 
   const hdrs = await headers()
+
+  // Check for proxy auth headers (from OAuth2-proxy / Keycloak SSO)
+  const proxySession = createProxySession(hdrs)
+  if (proxySession) return proxySession
+
   return await auth.api.getSession({
     headers: hdrs,
   })

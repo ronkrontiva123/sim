@@ -3766,6 +3766,26 @@ export function VllmIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+export function TensorZeroIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...props} fill='none' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+      <title>TensorZero</title>
+      <rect x='2' y='2' width='20' height='20' rx='4' fill='#1A1A2E' />
+      <text
+        x='12'
+        y='16'
+        textAnchor='middle'
+        fill='#E94560'
+        fontSize='12'
+        fontWeight='bold'
+        fontFamily='monospace'
+      >
+        T0
+      </text>
+    </svg>
+  )
+}
+
 export function PosthogIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
@@ -5544,6 +5564,19 @@ export function VercelIcon(props: SVGProps<SVGSVGElement>) {
       <g transform='translate(19.2 16.63) scale(0.85)'>
         <polygon fill='#fafafa' points='128 0 256 221.705007 0 221.705007' />
       </g>
+    </svg>
+  )
+}
+
+export function XanoIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...props} fill='none' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+      <title>Xano</title>
+      <rect x='1' y='1' width='22' height='22' rx='5' fill='#0D1117' />
+      <path
+        d='M7 7l4.5 5L7 17h2.5l3-3.5L15.5 17H18l-4.5-5L18 7h-2.5l-3 3.5L9.5 7H7z'
+        fill='#00D4AA'
+      />
     </svg>
   )
 }

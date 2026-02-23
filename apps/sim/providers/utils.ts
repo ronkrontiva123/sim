@@ -145,6 +145,7 @@ export const providers: Record<ProviderId, ProviderMetadata> = {
   mistral: buildProviderMetadata('mistral'),
   bedrock: buildProviderMetadata('bedrock'),
   openrouter: buildProviderMetadata('openrouter'),
+  tensorzero: buildProviderMetadata('tensorzero'),
 }
 
 export function updateOllamaProviderModels(models: string[]): void {
@@ -164,11 +165,20 @@ export async function updateOpenRouterProviderModels(models: string[]): Promise<
   providers.openrouter.models = getProviderModelsFromDefinitions('openrouter')
 }
 
+export function updateTensorZeroProviderModels(models: string[]): void {
+  const { updateTensorZeroModels } = require('@/providers/models')
+  updateTensorZeroModels(models)
+  providers.tensorzero.models = getProviderModelsFromDefinitions('tensorzero')
+}
+
 export function getBaseModelProviders(): Record<string, ProviderId> {
   const allProviders = Object.entries(providers)
     .filter(
       ([providerId]) =>
-        providerId !== 'ollama' && providerId !== 'vllm' && providerId !== 'openrouter'
+        providerId !== 'ollama' &&
+        providerId !== 'vllm' &&
+        providerId !== 'openrouter' &&
+        providerId !== 'tensorzero'
     )
     .reduce(
       (map, [providerId, config]) => {
